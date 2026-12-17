@@ -1,33 +1,21 @@
-# Security research — notes & tooling
+MIT License
 
-Targeted smart-contract review: one surface at a time (vault, oracle, pricing math), with an
-executable proof for every claim and a written list of what was **refuted**.
+Copyright (c) 2026 <TON NOM>
 
-## What is here
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-- [`01-fuzzing-solidity-06-from-08.md`](01-fuzzing-solidity-06-from-08.md) — running a 0.8 harness
-  against 0.6 Opyn-style contracts (`vm.deployCode`), and the two semantic traps that make a test
-  pass without proving anything.
-- [`02-pre-audit-fund-screening.md`](02-pre-audit-fund-screening.md) — measuring what a contract
-  actually holds before reading its code.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-## How I work
-
-1. **Measure before reading.** Which in-scope contract really holds funds, and how much.
-2. **Read the money path.** deposit / withdraw / settle / redeem — not the whole repo.
-3. **Write invariants**, with a positive and a negative control, then fuzz them.
-4. **Report what holds and what does not.** A finding without a proof is labelled a hypothesis;
-   a refuted hypothesis is written down too — it is the most useful part for the client.
-
-## Engagements
-
-| Scope | Duration | Price |
-| --- | --- | --- |
-| Pre-audit screening (one page: what holds funds, where risk concentrates) | 3 days | 800–1 200 $ |
-| Targeted review of one surface + PoC per finding | 7 days | 3 000–5 000 $ |
-| Review + fix verification | 10 days | 5 000–8 000 $ |
-
-No finding is ever published without written approval. No guarantee of exhaustiveness — nobody
-honest can give one.
-
-Contact: open an issue on this repository, or reach me through my GitHub profile.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
